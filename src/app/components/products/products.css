@@ -1,0 +1,102 @@
+.products {
+  padding-bottom: clamp(52px, 7vw, 82px);
+  padding-top: clamp(30px, 4vw, 52px);
+}
+
+.section-title {
+  color: var(--color-ink);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 56px;
+  text-align: center;
+}
+
+.products__grid {
+  display: grid;
+  gap: clamp(22px, 3vw, 34px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 auto;
+  max-width: 900px;
+  width: min(84%, 900px);
+}
+
+.product-card {
+  align-items: center;
+  background: var(--color-orange);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  min-height: 178px;
+  padding: 48px 18px 18px;
+  position: relative;
+  text-align: center;
+}
+
+.product-card__image {
+  bottom: calc(100% - 66px);
+  height: 112px;
+  object-fit: contain;
+  position: absolute;
+  width: min(86%, 180px);
+}
+
+.product-card h3 {
+  font-size: clamp(1.15rem, 2vw, 1.48rem);
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+.product-card p {
+  font-size: 0.9rem;
+  margin: 0 0 18px;
+}
+
+.product-card__link {
+  align-items: center;
+  background: var(--color-white);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-card);
+  color: var(--color-orange-dark);
+  display: flex;
+  font-size: 0.88rem;
+  font-weight: 700;
+  justify-content: center;
+  margin-top: auto;
+  min-height: 38px;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
+  width: 100%;
+}
+
+.product-card__link:hover {
+  background: var(--color-cream);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .products__grid {
+    gap: 52px 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 20px;
+  }
+
+  .product-card:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 260px);
+  }
+}
+
+@media (max-width: 390px) {
+  .products__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card:last-child {
+    grid-column: auto;
+    width: 100%;
+  }
+}

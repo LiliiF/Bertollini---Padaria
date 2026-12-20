@@ -1,0 +1,244 @@
+.site-header {
+  align-items: center;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  margin: 0 auto;
+  max-width: var(--content-width);
+  min-height: 57px;
+  padding: 0 var(--page-gutter);
+}
+
+.brand {
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav {
+  align-items: center;
+  display: flex;
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.site-nav__link,
+.site-nav__contact {
+  color: var(--color-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.site-nav__link:hover,
+.site-nav__contact:hover,
+.site-nav__link--active {
+  color: var(--color-red);
+}
+
+.site-nav__contact {
+  justify-self: end;
+}
+
+.hero {
+  align-items: center;
+  background: var(--color-peach);
+  border-radius: var(--radius-hero);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 auto;
+  max-width: calc(var(--content-width) - 16px);
+  min-height: 290px;
+  overflow: hidden;
+  padding: 22px clamp(36px, 6vw, 88px);
+  position: relative;
+  width: calc(100% - clamp(48px, 20vw, 256px));
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__eyebrow {
+  color: var(--color-orange-dark);
+  font-size: 0.83rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin: 0 0 12px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  color: var(--color-ink);
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  letter-spacing: 0.015em;
+  line-height: 1;
+  margin: 0;
+}
+
+.hero__description {
+  color: var(--color-ink);
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  margin: 12px 0 24px;
+}
+
+.hero__description strong {
+  color: var(--color-orange-dark);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.button {
+  align-items: center;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  color: var(--color-white);
+  display: inline-flex;
+  font-size: 0.83rem;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  text-decoration: none;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.button:hover {
+  filter: brightness(0.94);
+  transform: translateY(-2px);
+}
+
+.button--primary {
+  background: var(--color-red);
+}
+
+.button--secondary {
+  background: var(--color-orange);
+}
+
+.hero__art {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  min-height: 250px;
+  position: relative;
+}
+
+.hero__image {
+  filter: drop-shadow(var(--shadow-food));
+  height: min(330px, 32vw);
+  object-fit: contain;
+  position: relative;
+  width: min(365px, 38vw);
+  z-index: 1;
+}
+
+.hero__shape {
+  /* background: var(--color-orange);
+  border-radius: 50%; */
+  display: block;
+  position: absolute;
+}
+
+.hero__shape--top {
+  height: 106px;
+  left: 12%;
+  top: 0;
+  width: 106px;
+}
+
+.hero__shape--right {
+  height: 76px;
+  right: 6%;
+  top: 19%;
+  width: 76px;
+}
+
+.hero__shape--bottom {
+  bottom: 1%;
+  height: 108px;
+  right: 0;
+  width: 108px;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+    min-height: 68px;
+  }
+
+  .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+    padding: 0 0 14px;
+  }
+
+  .site-nav__contact {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 38px 28px 20px;
+    text-align: center;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.72rem;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__art {
+    min-height: 240px;
+  }
+
+  .hero__image {
+    height: 270px;
+    width: 260px;
+  }
+
+  .hero__shape--top {
+    height: 72px;
+    left: 14%;
+    width: 72px;
+  }
+
+  .hero__shape--right {
+    height: 54px;
+    width: 54px;
+  }
+
+  .hero__shape--bottom {
+    height: 78px;
+    right: 10%;
+    width: 78px;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-nav {
+    gap: 12px;
+  }
+
+  .site-nav__link,
+  .site-nav__contact {
+    font-size: 0.78rem;
+  }
+
+  .button {
+    font-size: 0.78rem;
+    padding: 0 14px;
+  }
+}

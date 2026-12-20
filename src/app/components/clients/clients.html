@@ -1,0 +1,23 @@
+<h2 class="section-title" id="clients-title">Nossos clientes</h2>
+<section class="clients" id="clientes" aria-labelledby="clients-title">
+  <div class="section-shell clients__inner">
+    <div class="testimonials">
+      @for (testimonial of testimonials; track testimonial.name) {
+        <article [class]="'testimonial testimonial--' + testimonial.layout">
+          <img
+            class="testimonial__avatar"
+            [ngSrc]="testimonial.image"
+            width="95"
+            height="95"
+            alt=""
+          />
+          <div class="testimonial__content">
+            <h3>{{ testimonial.name }}</h3>
+            <p>{{ testimonial.quote }}</p>
+          </div>
+          <div class="testimonial__rating" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

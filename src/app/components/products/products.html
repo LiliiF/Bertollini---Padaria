@@ -1,0 +1,21 @@
+<section class="products section-shell" id="produtos" aria-labelledby="products-title">
+  <h2 class="section-title" id="products-title">Nossos Produtos</h2>
+  <div class="products__grid">
+    @for (product of products; track product.name) {
+      <article class="product-card">
+        <img
+          class="product-card__image"
+          [ngSrc]="product.image"
+          [width]="product.width"
+          [height]="product.height"
+          [alt]="product.name"
+        />
+        <h3>{{ product.name }}</h3>
+        <p>Veja todos os sabores</p>
+        <a class="product-card__link" href="#contato" [attr.aria-label]="'Ver ' + product.name">
+          Ver mais
+        </a>
+      </article>
+    }
+  </div>
+</section>

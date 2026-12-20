@@ -1,1 +1,77 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --color-white: #ffffff;
+  --color-black: #111111;
+  --color-ink: #383433;
+  --color-orange: #d7651c;
+  --color-orange-dark: #bd4d08;
+  --color-red: #d71920;
+  --color-peach: #f3ceb8;
+  --color-cream: #fff3e9;
+  --color-footer: #3e2824;
+  --color-footer-muted: #d8c6c0;
+  --color-rating: #e9aa00;
+  --color-map: #eaf1ed;
+  --color-map-line: #d5dfda;
+  --color-map-label: #488c78;
+  --color-green: #22a875;
+  --content-width: 1120px;
+  --page-gutter: clamp(20px, 5vw, 56px);
+  --radius-hero: 46px;
+  --radius-card: 13px;
+  --radius-small: 8px;
+  --radius-tiny: 4px;
+  --radius-pill: 999px;
+  --shadow-card: 0 3px 5px rgb(49 35 31 / 24%);
+  --shadow-food: 0 12px 10px rgb(49 35 31 / 32%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: Poppins, "Trebuchet MS", Arial, sans-serif;
+  margin: 0;
+}
+
+img {
+  display: block;
+}
+
+.section-shell {
+  margin: 0 auto;
+  max-width: var(--content-width);
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-orange-dark);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
